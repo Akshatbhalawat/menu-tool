@@ -1,0 +1,286 @@
+.pdf-preview {
+  display: grid;
+  gap: 16px;
+}
+
+.pdf-page {
+  position: relative;
+  width: min(100%, 760px);
+  min-height: 980px;
+  margin: 0 auto;
+  background: var(--pdf-background-color, #fffaf0);
+  border: 0;
+  border-radius: 6px;
+  padding: 28px;
+  overflow: hidden;
+  box-shadow: 0 14px 38px rgba(54, 38, 18, 0.12);
+}
+
+.pdf-page::before {
+  content: attr(data-watermark);
+  position: absolute;
+  inset: 36% 8%;
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 800;
+  color: rgba(30, 60, 50, 0.06);
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+.watermark-none::before {
+  content: "";
+}
+
+.template-classic {
+  border-top: 4px solid var(--pdf-event-title-color, #176b4d);
+}
+
+.template-premium-wedding {
+  border-top: 4px solid var(--pdf-event-title-color, #9f3d55);
+}
+
+.template-corporate {
+  border-top: 4px solid var(--pdf-event-title-color, #315a7c);
+}
+
+.template-simple-print {
+  border-top: 4px solid var(--pdf-event-title-color, #222);
+}
+
+.template-festival-special {
+  border-top: 4px solid var(--pdf-event-title-color, #b35f1f);
+}
+
+.pdf-page-frame {
+  min-height: 924px;
+  border: 1px solid var(--pdf-event-title-color, #6f2b1f);
+  padding: 42px;
+  position: relative;
+}
+
+.pdf-page[data-border="none"] .pdf-page-frame {
+  border-color: transparent;
+}
+
+.pdf-cover-header {
+  text-align: center;
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.pdf-cover-header h2 {
+  margin: 0;
+  color: var(--pdf-title-text-color, #5f251b);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+}
+
+.pdf-cover-header strong,
+.pdf-menu-header strong,
+.pdf-menu-header b {
+  color: var(--pdf-title-text-color, #5f251b);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+}
+
+.pdf-cover-contact-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: #4d433a;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.pdf-cover-contact-row span {
+  min-width: 120px;
+}
+
+.pdf-cover-contact-row span:first-child {
+  text-align: right;
+}
+
+.pdf-cover-contact-row span:last-child {
+  text-align: left;
+}
+
+.pdf-cover-contact-row b {
+  color: var(--pdf-event-title-color, #6f2b1f);
+  font-weight: 800;
+}
+
+.pdf-cover-header p,
+.pdf-menu-header p {
+  margin: 4px 0 0;
+  color: #4d433a;
+}
+
+.pdf-preview-rule {
+  height: 1px;
+  background: var(--pdf-event-title-color, #6f2b1f);
+  margin: 6px 0 28px;
+}
+
+.pdf-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 60px;
+}
+
+.pdf-detail {
+  border: 1px solid #d7c3a4;
+  background: #fffdf8;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.pdf-detail span {
+  display: block;
+  color: var(--pdf-section-title-color, #0b5b52);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.pdf-menu-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: end;
+  border-bottom: 1px solid var(--pdf-event-title-color, #6f2b1f);
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+
+.pdf-event-chip {
+  text-align: right;
+  color: #1f1915;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.pdf-event-chip b,
+.pdf-event-chip span {
+  display: block;
+}
+
+.pdf-event-chip b {
+  font-size: 22px;
+  color: var(--pdf-title-text-color, #5f251b);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.pdf-menu-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.pdf-menu-meta span {
+  border: 1px solid #d7c3a4;
+  background: #fffdf8;
+  border-radius: 999px;
+  padding: 5px 10px;
+  color: #4a3524;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pdf-sections {
+  display: grid;
+  gap: 34px;
+}
+
+.pdf-columns-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pdf-columns-one {
+  grid-template-columns: 1fr;
+}
+
+.pdf-section-column {
+  display: grid;
+  align-content: start;
+}
+
+.pdf-sections section {
+  margin-bottom: 18px;
+}
+
+.pdf-sections h3 {
+  color: var(--pdf-section-title-color, #0b5b52);
+  border-bottom: 1px solid #d7c3a4;
+  font-size: 15px;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+  padding-bottom: 5px;
+}
+
+.pdf-subsection {
+  margin: 10px 0 6px 10px;
+}
+
+.pdf-subsection h4 {
+  color: var(--pdf-title-text-color, #5f251b);
+  font-size: 13px;
+  margin: 0 0 5px;
+}
+
+.pdf-sections ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.pdf-sections li {
+  margin: 4px 0;
+  line-height: 1.35;
+  font-size: 15px;
+}
+
+.pdf-page-frame footer {
+  position: absolute;
+  left: 36px;
+  right: 36px;
+  bottom: 18px;
+  color: #71695e;
+  font-size: 12px;
+  text-align: center;
+}
+
+.pdf-block-heading {
+  font-size: 1.7rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.pdf-block-meta,
+.pdf-block-identity {
+  color: #59636e;
+  margin-bottom: 8px;
+}
+
+.pdf-block-section {
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1px solid #dfe4e8;
+  font-weight: 800;
+}
+
+.pdf-block-item {
+  margin: 6px 0 0 16px;
+}
+
+.pdf-block-note {
+  margin-top: 10px;
+  color: #4f5a63;
+  font-style: italic;
+}

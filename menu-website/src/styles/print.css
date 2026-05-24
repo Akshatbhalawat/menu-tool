@@ -1,0 +1,27 @@
+@media print {
+  body {
+    background: white;
+  }
+
+  .sidebar,
+  .toolbar,
+  .builder-editor,
+  .settings-grid > :not(.printable) {
+    display: none !important;
+  }
+
+  .app-shell,
+  .main,
+  .builder-grid {
+    display: block;
+    padding: 0;
+  }
+
+  .pdf-page {
+    border: 0;
+    border-radius: 0;
+    width: 100%;
+    min-height: 100vh;
+    page-break-after: always;
+  }
+}
